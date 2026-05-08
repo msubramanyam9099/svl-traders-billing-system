@@ -1,0 +1,113 @@
+BILLING + CREDIT WEB APPLICATION ROADMAP
+
+---------------------------------------
+PHASE 1 — REQUIREMENTS
+---------------------------------------
+- Customer creation (name + phone)
+- Create bill
+- Add multiple items (name, quantity, price)
+- Auto calculation per item
+- Total bill calculation
+- Credit system (pending balance)
+- Partial payments
+- Transaction history
+- Search (name / phone)
+- Local + cloud storage (Supabase)
+
+---------------------------------------
+PHASE 2 — TECH STACK
+---------------------------------------
+Frontend: React + Tailwind CSS
+Backend: Supabase
+Local Storage: IndexedDB
+
+---------------------------------------
+PHASE 3 — DATABASE DESIGN
+---------------------------------------
+Tables:
+1. Customers (id, name, phone, created_at)
+2. Items (id, name, price)
+3. Bills (id, customer_id, total_amount, created_at)
+4. Bill_Items (id, bill_id, item_name, quantity, price, total_price)
+5. Payments (id, customer_id, bill_id, amount_paid, payment_type, created_at)
+6. Customer_Balance (customer_id, total_due, last_updated)
+
+---------------------------------------
+PHASE 4 — UI STRUCTURE
+---------------------------------------
+Pages:
+- Dashboard (search + pending balances)
+- Create Bill Page
+- Payment Page
+- Customer History Page
+- Printable Bill Page
+
+---------------------------------------
+PHASE 5 — CORE LOGIC
+---------------------------------------
+- item_total = quantity × price
+- bill_total = sum of all item totals
+- new_balance = old_balance + bill_total - payment
+
+---------------------------------------
+PHASE 6 — LOCAL + CLOUD SYNC
+---------------------------------------
+- Store locally first (IndexedDB)
+- Sync to Supabase
+- Retry failed sync
+
+---------------------------------------
+PHASE 7 — SEARCH & FILTER
+---------------------------------------
+- Search by name / phone
+- Show total due and last transaction
+
+---------------------------------------
+PHASE 8 — BACKUP SYSTEM
+---------------------------------------
+- Export data (JSON/CSV)
+- Daily backup
+- Never delete transactions
+
+---------------------------------------
+PHASE 9 — UI DESIGN
+---------------------------------------
+- Minimal (Teenage Engineering style)
+- Monochrome colors
+- Grid layout
+- Rounded buttons
+
+---------------------------------------
+PHASE 10 — EDGE CASES
+---------------------------------------
+- Duplicate customers
+- Invalid inputs
+- Offline mode
+- Sync conflicts
+- Partial payments
+
+---------------------------------------
+PHASE 11 — SECURITY
+---------------------------------------
+- Input validation
+- Protect payment data
+- Prevent duplicates
+
+---------------------------------------
+PHASE 12 — FUTURE
+---------------------------------------
+- Convert to desktop app using Electron or Tauri
+
+---------------------------------------
+BUILD ORDER
+---------------------------------------
+1. UI basic screens
+2. State management
+3. Item + total logic
+4. Customer creation
+5. Credit system
+6. Supabase integration
+7. Payments system
+8. Search
+9. Backup
+10. UI polishing
